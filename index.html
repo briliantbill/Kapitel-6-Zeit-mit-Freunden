@@ -699,7 +699,7 @@ u.inf{text-decoration:underline;text-decoration-thickness:2px;text-underline-off
       <li><a href="#einladung"><span>5</span>Undangan untuk Sofia</a></li>
       <li><a href="#akk"><span>6</span>mich · dich · ihn + für</a></li>
       <li><a href="#restaurant"><span>7</span>Restoran: pesan &amp; bayar</a></li>
-      <li><a href="#praet"><span>8</span>war · hatte</a></li>
+      <li><a href="#praet"><span>8</span>Präteritum: war · hatte</a></li>
       <li><a href="#lokale"><span>9</span>Budaya &amp; 📘 surat</a></li>
     </ol>
     <div class="tools">
@@ -959,7 +959,95 @@ u.inf{text-decoration:underline;text-decoration-thickness:2px;text-underline-off
         <p class="ln"><span class="id">Awalnya kami lapar sekali dan anjingnya haus. Tapi kemudian menyenangkan.</span><span class="de">Zuerst <mark class="e">hatten</mark> wir so Hunger und der Hund <mark class="e">hatte</mark> Durst. Aber dann <mark class="e">war</mark> es schön.</span></p>
         <p class="hint">Kunci resmi 13a: benar 4, 5, 7.</p>
       </div>
-    </section>
+    
+      <div class="panel" id="pr-rule">
+        <div class="ph">Aturan mengubah ke Präteritum <small>haben &amp; sein</small></div>
+        <p><b>Langkah 1 – ganti kata dasarnya:</b> sein → <mark class="e">war</mark> · haben → <mark class="e">hatte</mark>. Bentuk ini harus dihafal (tidak bisa ditebak dari infinitifnya).</p>
+        <p><b>Langkah 2 – tambahkan akhiran Präteritum:</b> ich <b>–</b> · du <b>-st</b> · er/sie/es <b>–</b> · wir <b>-(e)n</b> · ihr <b>-t</b> · sie/Sie <b>-(e)n</b>. Akhiran ini sama untuk semua kata kerja di Präteritum.</p>
+        <div class="tw"><table class="ptab">
+          <tr><th></th><th>sein → war</th><th>haben → hatte</th><th>akhiran</th></tr>
+          <tr><td><b>ich</b></td><td>war</td><td>hatte</td><td>–</td></tr>
+          <tr><td><b>du</b></td><td>war<mark class="e">st</mark></td><td>hatte<mark class="e">st</mark></td><td>-st</td></tr>
+          <tr><td><b>er / sie / es</b></td><td>war</td><td>hatte</td><td>–</td></tr>
+          <tr><td><b>wir</b></td><td>war<mark class="e">en</mark></td><td>hatte<mark class="e">n</mark></td><td>-(e)n</td></tr>
+          <tr><td><b>ihr</b></td><td>war<mark class="e">t</mark></td><td>hatte<mark class="e">t</mark></td><td>-t</td></tr>
+          <tr><td><b>sie / Sie</b></td><td>war<mark class="e">en</mark></td><td>hatte<mark class="e">n</mark></td><td>-(e)n</td></tr>
+        </table></div>
+        <p><b>Langkah 3 – posisi tidak berubah:</b> war / hatte tetap di posisi 2, seperti ist / hat.</p>
+        <p class="ln"><span class="id">Hari ini saya sakit. → Kemarin saya sakit.</span><span class="de">Heute bin ich krank. → Gestern <mark class="e">war</mark> ich krank.</span></p>
+        <p class="ln"><span class="id">Kamu punya waktu? → Kemarin kamu punya waktu?</span><span class="de">Hast du Zeit? → <mark class="e">Hattest</mark> du gestern Zeit?</span></p>
+      </div>
+      <div class="panel" id="pr-reg">
+        <div class="ph">Info tambahan: kata kerja beraturan (regelmäßig) <small>di luar materi Kapitel 6</small></div>
+        <p>Kursbuch Kapitel 6 dan modul VI.IV hanya mengajarkan <b>war</b> dan <b>hatte</b>. Kalau murid bertanya tentang kata kerja lain, aturannya: <b>kata dasar + te + akhiran yang sama</b>.</p>
+        <p>Kata dasar = infinitif tanpa <b>-en</b>: mach<s>en</s> → <b>mach</b> → mach<mark class="e">te</mark>. Kalau kata dasar berakhiran <b>-t / -d</b>, sisipkan <b>e</b>: arbeit → arbeit<mark class="e">ete</mark>.</p>
+        <div class="row"><span class="seg" id="rgv" role="group" aria-label="Kata kerja"></span></div>
+        <div class="row"><span class="seg" id="rgp" role="group" aria-label="Orang"></span><button type="button" class="btn pri" id="rg-play">▶ Putar animasi</button></div>
+        <div id="rg-stage" aria-live="polite"><div id="rg-word"></div><p id="rg-cap"></p></div>
+        <style>
+        #rg-stage{border:1px dashed var(--line);border-radius:10px;padding:18px 16px 10px;margin:10px 0 14px;min-height:130px;background:var(--sheet)}
+        #rg-word{font-family:var(--f-head);font-weight:700;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.3;min-height:1.4em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0}
+        #rg-word .tk{display:inline-block;transition:all .45s ease}
+        #rg-word .pr{color:var(--muted);margin-right:.35em;font-size:.75em}
+        #rg-word .gone{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--rand);opacity:.35}
+        #rg-word .hide{max-width:0;opacity:0;overflow:hidden}
+        #rg-word .te{color:var(--rand);background:color-mix(in srgb,#ffe14d 70%,transparent);border-radius:4px;animation:rgpop .5s ease}
+        #rg-word .en{color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,transparent);border-radius:4px;animation:rgpop .5s ease}
+        #rg-word .stem{border-bottom:4px solid var(--ink)}
+        @keyframes rgpop{0%{transform:translateY(-28px) scale(.4);opacity:0}70%{transform:translateY(4px) scale(1.15);opacity:1}100%{transform:none}}
+        #rg-cap{margin:.6em 0 0;font-size:1.05rem;min-height:1.6em}
+        #rg-cap b{color:var(--rand)}
+        @media (prefers-reduced-motion:reduce){#rg-word .tk,#rg-word .te,#rg-word .en{animation:none;transition:none}}
+        </style>
+        <div class="tw"><table class="ptab" id="rgtab"></table></div>
+        <div class="awas"><span class="tag">Penting</span>
+          <p>Kata kerja <b>tidak beraturan</b> berubah vokal dan harus dihafal: gehen → <b>ging</b>, kommen → <b>kam</b>, essen → <b>aß</b>.</p>
+          <p>Dalam percakapan, orang Jerman biasanya memakai <b>Perfekt</b> untuk kebanyakan kata kerja (Ich <b>habe</b> Fußball <b>gespielt</b>.) – materi ini datang nanti (📘 modul Kapitel IX). Präteritum dipakai sehari-hari terutama untuk <b>war, hatte</b>, dan kata kerja modal.</p>
+          <p class="ln"><span class="id">Kemarin saya bermain sepak bola.</span><span class="de" data-say="Gestern habe ich Fußball gespielt. Gestern spielte ich Fußball.">Gestern habe ich Fußball gespielt. <small>(percakapan)</small> · Gestern spielte ich Fußball. <small>(tulisan / cerita)</small></span></p>
+        </div>
+      </div>
+      <script>
+      (function(){
+        var V=[['machen','mach','membuat'],['spielen','spiel','bermain'],['kochen','koch','memasak'],['tanzen','tanz','menari'],['lernen','lern','belajar'],['arbeiten','arbeit','bekerja'],['kaufen','kauf','membeli'],['feiern','feier','merayakan']];
+        var P=[['ich',''],['du','st'],['er / sie / es',''],['wir','n'],['ihr','t'],['sie / Sie','n']];
+        var seg=document.getElementById('rgv'), tab=document.getElementById('rgtab'), cur=0;
+        seg.innerHTML=V.map(function(v,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i?'false':'true')+'">'+v[0]+'</button>'}).join('');
+        function show(){ var v=V[cur], te=/[td]$/.test(v[1])?'ete':'te';
+          tab.innerHTML='<tr><th>'+v[0]+' <small>('+v[2]+')</small></th><th>Präsens</th><th>Präteritum</th></tr>'+P.map(function(p){
+            var pres={'ich':v[1]+'e','du':v[1]+(/[td]$/.test(v[1])?'est':(/[sz]$/.test(v[1])?'t':'st')),'er / sie / es':v[1]+(/[td]$/.test(v[1])?'et':'t'),'wir':v[0],'ihr':v[1]+(/[td]$/.test(v[1])?'et':'t'),'sie / Sie':v[0]}[p[0]];
+            if(v[0]==='feiern'&&p[0]==='ich') pres='feiere';
+            var pr=v[1]+'<mark class="e">'+te+'</mark>'+(p[1]?'<b>'+p[1]+'</b>':'');
+            return '<tr><td><b>'+p[0]+'</b></td><td>'+pres+'</td><td class="pf" data-s="'+p[0].split(' ')[0]+' '+v[1]+te+p[1]+'">'+pr+'</td></tr>'}).join(''); }
+        seg.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; cur=+b.dataset.i; seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); show();});
+        tab.addEventListener('click',function(e){var c=e.target.closest('td.pf'); if(!c||!('speechSynthesis' in window)) return; var u=new SpeechSynthesisUtterance(c.dataset.s); u.lang='de-DE'; u.rate=0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);});
+        show();
+        var P2=[['ich','','saya'],['du','st','kamu'],['er','','dia (lk)'],['sie','','dia (pr)'],['wir','n','kami'],['ihr','t','kalian'],['Sie','n','Anda']], pi=0, timers=[];
+        var rgp=document.getElementById('rgp'), W=document.getElementById('rg-word'), C=document.getElementById('rg-cap');
+        rgp.innerHTML=P2.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i?'false':'true')+'">'+p[0]+'</button>'}).join('');
+        rgp.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; pi=+b.dataset.i; rgp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); play();});
+        function sp(t){ if(!('speechSynthesis' in window)) return; var u=new SpeechSynthesisUtterance(t); u.lang='de-DE'; u.rate=0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+        function play(){
+          timers.forEach(clearTimeout); timers=[];
+          var v=V[cur], p=P2[pi], st=v[1], inf=v[0], endInf=inf.slice(st.length), dt=/[td]$/.test(st);
+          var red=matchMedia('(prefers-reduced-motion: reduce)').matches, k=red?0.15:1;
+          W.innerHTML='<span class="tk pr">'+p[0]+'</span><span class="tk stem0">'+st+'</span><span class="tk inf">'+endInf+'</span>';
+          C.innerHTML='Mulai dari infinitif: <b>'+inf+'</b> ('+v[2]+').';
+          var at=function(ms,f){timers.push(setTimeout(f,ms*k));};
+          at(1200,function(){ W.querySelector('.inf').classList.add('gone'); C.innerHTML='Langkah 1: buang akhiran <b>-'+endInf+'</b>.'; });
+          at(2400,function(){ W.querySelector('.inf').classList.add('hide'); W.querySelector('.stem0').classList.add('stem'); C.innerHTML='Tinggal <b>kata dasar</b>: '+st+'.'; });
+          at(3600,function(){ var t=document.createElement('span'); t.className='tk te'; t.textContent=dt?'ete':'te'; W.appendChild(t);
+            C.innerHTML='Langkah 2: tambahkan <b>'+(dt?'-ete':'-te')+'</b>'+(dt?' (kata dasar berakhiran -t / -d, jadi disisipkan e)':'')+'.'; });
+          at(4900,function(){ if(p[1]){ var t=document.createElement('span'); t.className='tk en'; t.textContent=p[1]; W.appendChild(t);
+              C.innerHTML='Langkah 3: akhiran untuk <b>'+p[0]+'</b>: <b>-'+p[1]+'</b>.'; }
+            else C.innerHTML='Langkah 3: untuk <b>'+p[0]+'</b> <b>tidak ada akhiran</b> (ich = er/sie/es).'; });
+          at(6200,function(){ var full=p[0]+' '+st+(dt?'ete':'te')+p[1]; C.innerHTML='Selesai: <b>'+full+'</b> = '+p[2]+' '+v[2]+' (dulu / kemarin).'; sp(full); });
+        }
+        document.getElementById('rg-play').onclick=play;
+        seg.addEventListener('click',function(){ setTimeout(play,0); });
+        W.innerHTML='<span class="tk pr">ich</span><span class="tk">machen</span>'; C.textContent='Pilih kata kerja dan orang, lalu klik „Putar animasi“.';
+      })();
+      </script>
+</section>
 
     <!-- 9 LOKALE + BRIEF -->
     <section class="sec" id="lokale">
